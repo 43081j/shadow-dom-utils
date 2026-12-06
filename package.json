@@ -4,25 +4,17 @@
   "type": "module",
   "description": "A set of utilities for dealing with shadow DOM.",
   "files": [
-    "dist"
+    "lib",
+    "!lib/test"
   ],
   "scripts": {
-    "prepare": "tshy",
-    "build:clean": "rimraf ./dist",
-    "test:clean": "rimraf ./coverage",
+    "prepare": "npm run build",
+    "build:clean": "node -e \"fs.rmSync('lib', {recursive: true, force: true})\"",
+    "test:clean": "node -e \"fs.rmSync('coverage', {recursive: true, force: true})\"",
     "lint": "eslint src",
-    "build": "npm run build:clean && tsc --noEmit",
+    "build": "npm run build:clean && tsc",
     "test": "npm run test:clean && web-test-runner",
     "format": "prettier --write \"src/**/*.ts\""
-  },
-  "tshy": {
-    "exclude": [
-      "src/test"
-    ],
-    "exports": {
-      ".": "./src/index.ts",
-      "./package.json": "./package.json"
-    }
   },
   "repository": {
     "type": "git",
@@ -46,25 +38,19 @@
     "eslint-plugin-jsdoc": "^50.6.3",
     "mocha": "^12.0.0",
     "prettier": "^3.2.5",
-    "rimraf": "^6.0.1",
-    "tshy": "^3.0.2",
     "typescript": "^5.4.5",
     "typescript-eslint": "^8.24.1"
   },
   "exports": {
     ".": {
-      "import": {
-        "types": "./dist/esm/index.d.ts",
-        "default": "./dist/esm/index.js"
-      },
-      "require": {
-        "types": "./dist/commonjs/index.d.ts",
-        "default": "./dist/commonjs/index.js"
-      }
+      "default": "./lib/index.js"
     },
     "./package.json": "./package.json"
   },
-  "main": "./dist/commonjs/index.js",
-  "types": "./dist/commonjs/index.d.ts",
-  "module": "./dist/esm/index.js"
+  "main": "./lib/index.js",
+  "allowScripts": {
+    "esbuild@0.25.0": true,
+    "fsevents@2.3.2": true,
+    "puppeteer@24.2.1": true
+  }
 }
