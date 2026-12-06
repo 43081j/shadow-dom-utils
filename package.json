@@ -28,18 +28,18 @@
   "homepage": "https://github.com/43081j/shadow-dom-utils#readme",
   "devDependencies": {
     "@eslint/js": "^9.3.0",
-    "@types/chai": "^5.0.1",
+    "@types/chai": "^5.2.3",
     "@types/mocha": "^10.0.10",
-    "@web/dev-server-esbuild": "^1.0.4",
-    "@web/test-runner": "^0.20.0",
-    "@web/test-runner-puppeteer": "^0.18.0",
-    "chai": "^5.2.0",
+    "@web/dev-server-esbuild": "^2.0.1",
+    "@web/test-runner": "^1.0.1",
+    "@web/test-runner-puppeteer": "^1.0.2",
+    "chai": "^6.3.0",
     "eslint": "^9.20.1",
     "eslint-plugin-jsdoc": "^50.6.3",
-    "mocha": "^12.0.0",
-    "prettier": "^3.2.5",
-    "typescript": "^5.4.5",
-    "typescript-eslint": "^8.24.1"
+    "mocha": "^12.0.3",
+    "prettier": "^3.10.2",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0"
   },
   "exports": {
     ".": {
@@ -49,8 +49,8 @@
   },
   "main": "./lib/index.js",
   "allowScripts": {
-    "esbuild@0.25.0": true,
-    "fsevents@2.3.2": true,
-    "puppeteer@24.2.1": true
+    "esbuild@0.28.2": true,
+    "fsevents@2.3.3": true,
+    "puppeteer@25.19.0": true
   }
 }
